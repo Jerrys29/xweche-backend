@@ -51,9 +51,13 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
                 .requestMatchers("/api/properties/public/**").permitAll()
+                .requestMatchers("/api/uploads/**").permitAll()
                 
                 // Endpoints protégés
                 .requestMatchers("/api/properties/owner/**").hasRole("OWNER")
+                .requestMatchers("/api/messages/**").authenticated()
+                .requestMatchers("/api/favorites/**").authenticated()
+                .requestMatchers("/api/upload/**").authenticated()
                 .anyRequest().authenticated()
             )
             .headers(headers -> headers

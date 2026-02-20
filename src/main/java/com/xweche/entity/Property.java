@@ -37,20 +37,20 @@ public class Property {
     private int livingRooms;
     private int showers;
     
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "property_images", joinColumns = @JoinColumn(name = "property_id"))
     @Column(name = "image_url")
     private List<String> imageUrls = new ArrayList<>();
-    
-    @ElementCollection
+
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "property_videos", joinColumns = @JoinColumn(name = "property_id"))
     @Column(name = "video_url")
     private List<String> videoUrls = new ArrayList<>();
-    
+
     @Column(columnDefinition = "TEXT")
     private String description;
-    
-    @ElementCollection
+
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "property_amenities", joinColumns = @JoinColumn(name = "property_id"))
     @Column(name = "amenity")
     private List<String> amenities = new ArrayList<>();

@@ -31,6 +31,36 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
            "p.isAvailable = true ORDER BY p.publishedAt DESC")
     Page<Property> searchByKeyword(@Param("keyword") String keyword, Pageable pageable);
     
+    // Filtre avancé avec recherche, prix, et chambres
+    @Query("SELECT p FROM Property p WHERE " +
+           "p.isAvailable = true AND " +
+           "(:search IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "LOWER(p.description) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "LOWER(p.city) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "LOWER(p.district) LIKE LOWER(CONCAT('%', :search, '%'))) AND " +
+           "(:city IS NULL OR LOWER(p.city) = LOWER(:city)) AND " +
+           "(:minPrice IS NULL OR p.price >= :minPrice) AND " +
+           "(:maxPrice IS NULL OR p.price <= :maxPrice) AND " +
+           "(:bedrooms IS NULL OR p.bedrooms >= :bedrooms) " +
+           "ORDER BY p.publishedAt DESC")
+    Page<Property> findWithFilters(
+            @Param("search") String search,
+            @Param("city") String city,
+            @Param("minPrice") java.math.BigDecimal minPrice,
+            @Param("maxPrice") java.math.BigDecimal maxPrice,
+            @Param("bedrooms") Integer bedrooms,
+            Pageable pageable);
+
     // Compter les propriétés actives d'un owner
     long countByOwnerAndIsAvailableTrue(User owner);
+
+    // Statistiques owner : total vues
+    @Query("SELECT COALESCE(SUM(p.views), 0) FROM Property p WHERE p.owner.id = :ownerId")
+    long sumViewsByOwnerId(@Param("ownerId") Long ownerId);
+
+    // Statistiques owner : total propriétés
+    long countByOwnerId(Long ownerId);
+
+    // Statistiques owner : propriétés actives
+    long countByOwnerIdAndIsAvailableTrue(Long ownerId);
 }

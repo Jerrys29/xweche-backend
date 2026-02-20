@@ -38,11 +38,16 @@ spring:
     validate-on-migrate: true
 
 jwt:
-  secret: xweche-super-secret-key-2024-change-in-production
-  expiration: 86400000
+  secret: ${JWT_SECRET:xweche-super-secret-key-2024-change-in-production}
+  expiration: ${JWT_EXPIRATION:86400000}
 
 cors:
-  allowed-origins: http://localhost:3000
+  allowed-origins: http://localhost:3000,http://localhost:3001
+
+spring.servlet.multipart:
+  enabled: true
+  max-file-size: 10MB
+  max-request-size: 50MB
 
 upload:
   max-file-size: 10MB
